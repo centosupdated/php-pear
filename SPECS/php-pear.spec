@@ -15,7 +15,7 @@
 Summary: PHP Extension and Application Repository framework
 Name: php-pear
 Version: 1.9.4
-Release: 21%{?dist}
+Release: 22%{?dist}
 Epoch: 1
 # PEAR, Archive_Tar, XML_Util are BSD
 # Console_Getopt is PHP
@@ -49,6 +49,8 @@ Source33: pear.conf.5
 Patch0: php-pear-1.9.4-restcache.patch
 # Relocate Metadata
 Patch1: php-pear-metadata.patch
+# Fix glibc version detection
+Patch2: php-pear-1.9.4-glibc.patch
 
 BuildArch: noarch
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -168,6 +170,7 @@ pushd $RPM_BUILD_ROOT%{peardir}
  pushd PEAR
   %__patch -s --no-backup --fuzz 0 -p0 < %{PATCH0}
  popd
+  %__patch -s --no-backup --fuzz 0 -p1 < %{PATCH2}
   %__patch -s --no-backup --fuzz 0 -p0 < %{PATCH1}
 popd
 
@@ -284,6 +287,9 @@ fi
 
 
 %changelog
+* Wed Apr 15 2020 Remi Collet <rcollet@redhat.com> 1:1.9.4-22
+- fix fatal error: gnu/stubs-64.h: No such file or directory #1720375
+
 * Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1:1.9.4-21
 - Mass rebuild 2013-12-27
 
