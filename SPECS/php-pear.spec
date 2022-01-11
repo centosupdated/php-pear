@@ -9,7 +9,7 @@
 %global metadir %{_localstatedir}/lib/pear
 
 %global getoptver 1.4.3
-%global arctarver 1.4.12
+%global arctarver 1.4.14
 # https://pear.php.net/bugs/bug.php?id=19367
 # Structures_Graph 1.0.4 - incorrect FSF address
 %global structver 1.1.1
@@ -26,8 +26,8 @@
 
 Summary: PHP Extension and Application Repository framework
 Name: php-pear
-Version: 1.10.12
-Release: 9%{?dist}
+Version: 1.10.13
+Release: 1%{?dist}
 Epoch: 1
 # PEAR, PEAR_Manpages, Archive_Tar, XML_Util, Console_Getopt are BSD
 # Structures_Graph is LGPLv3+
@@ -104,7 +104,7 @@ Requires:  php-bz2
 # for /var/www/html ownership
 Requires: httpd-filesystem
 %if 0%{?fedora}
-Requires: php-composer(fedora/autoloader)
+Recommends: php-composer(fedora/autoloader)
 %endif
 
 
@@ -332,6 +332,10 @@ fi
 
 
 %changelog
+* Tue Dec 14 2021 Remi Collet <rcollet@redhat.com> - 1:1.10.13-1
+- update PEAR to 1.10.13 #2032448
+- update Archive_Tar to 1.4.14
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1:1.10.12-9
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
