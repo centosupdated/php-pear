@@ -2,7 +2,7 @@
 %global metadir %{_localstatedir}/lib/pear
 
 %global getoptver 1.3.1
-%global arctarver 1.3.11
+%global arctarver 1.4.14
 # https://pear.php.net/bugs/bug.php?id=19367
 # Structures_Graph 1.0.4 - incorrect FSF address
 %global structver 1.0.4
@@ -15,7 +15,7 @@
 Summary: PHP Extension and Application Repository framework
 Name: php-pear
 Version: 1.9.4
-Release: 22%{?dist}
+Release: 23%{?dist}
 Epoch: 1
 # PEAR, Archive_Tar, XML_Util are BSD
 # Console_Getopt is PHP
@@ -287,6 +287,10 @@ fi
 
 
 %changelog
+* Thu Sep 22 2022 Remi Collet <rcollet@redhat.com> 1:1.9.4-23
+- update Archive_Tar to 1.4.14
+  CVE-2020-36193 CVE-2020-28948 CVE-2020-28949
+
 * Wed Apr 15 2020 Remi Collet <rcollet@redhat.com> 1:1.9.4-22
 - fix fatal error: gnu/stubs-64.h: No such file or directory #1720375
 
